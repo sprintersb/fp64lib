@@ -20,5 +20,4 @@ int main (void)
             atest2 (x, y);
         }
     }
-    
 }

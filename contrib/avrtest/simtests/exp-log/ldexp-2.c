@@ -1,6 +1,6 @@
 #include "base.h"
 
-void one_test (L x, int nn)
+void test1 (L x, int nn)
 {
     L z1 = fp64_ldexp (x, nn);
     L z2 = avrtest_ldexp_d64 (x, nn);
@@ -17,10 +17,13 @@ void one_test (L x, int nn)
 void many_tests (L x)
 {
     for (int nn = 0; nn <= 1060; ++nn)
-        one_test (x, nn);
+        test1 (x, nn);
 
     for (int nn = 1; nn <= 1080; ++nn)
-        one_test (x, -nn);
+        test1 (x, -nn);
+
+    for (uint16_t nn = 0x7eff; nn <= 8100; ++nn)
+        test1 (x, (int16_t) nn);
 }
 
 int main (void)
