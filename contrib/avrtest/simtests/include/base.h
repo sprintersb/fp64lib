@@ -33,6 +33,8 @@ bool dont_exit;
 // For array of string pointers.
 #define _(X) (const __flash char[]) { #X }
 
+#define V(X) avrtest_pstrtod64 (PSTR (#X), NULL)
+
 #ifdef __AVR_HAVE_ELPM__
 // On devices with ELPM / RAMPZ, push code beyond 0x10000 for testing.
 __asm (".pushsection .lowtext\n"
