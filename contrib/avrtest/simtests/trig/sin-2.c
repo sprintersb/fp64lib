@@ -7,9 +7,9 @@
 
 int main (void)
 {
-    L x0 = avrtest_ftod64 (-3.0f);
-    L x1 = avrtest_ftod64 (+3.0f);
-    float max_rel_err = 4.0e-16;
+    L x0 = avrtest_ftod64 (-32.0f);
+    L x1 = avrtest_ftod64 (+32.0f);
+    float max_rel_err = 2.5e-16;
 
     for (int i = 0; i < 3000; ++i)
     {
