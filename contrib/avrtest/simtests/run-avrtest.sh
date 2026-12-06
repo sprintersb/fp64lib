@@ -218,7 +218,10 @@ n_emake=0	# number of compile/link errors
 n_esimul=0	# number of simulation errors
 n_skipped=0	# number of skipped tests because AVRtest misses features
 
-for test_file in $test_list ; do
+test_one_file ()
+{
+    test_file=$1
+
     case "$test_file" in
 	logging/*)
 	    continue;;
@@ -275,6 +278,17 @@ for test_file in $test_list ; do
 	*)
 	    Errx "Unknown file type: $test_file"
     esac
+}
+
+
+for f in $test_list ; do
+    if [[ -d "$f" ]]; then
+	for ff in $f/*.c; do
+	    test_one_file $ff
+	done
+    else
+	test_one_file "$f"
+    fi
 done
 
 echo "-------"
