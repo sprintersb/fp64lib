@@ -81,11 +81,13 @@ UU static uint32_t ret_addr (const peek_t *p)
 // fp64lib's extended double representation stuffed into an ordinary double.
 UU static L dbl_10 (const peek_t *p, uint8_t r_mant, uint8_t r_expo)
 {
+    // All values with mant = 0b0... are zero.
+    if ((p->r[24] & 0x80) == 0)
+        return 0;
     // mant AX has 7 bytes r18..r24 with explicit leading 1.
     uint64_t mant = * (const uint64_t*) &p->r[r_mant - 1];
     mant &= ~0xffL;
-    int16_t bias_expo = * (const int16_t*) &p->r[r_expo];
-    int16_t expo = bias_expo - 1023;
+    int16_t expo = * (const int16_t*) &p->r[r_expo];
     L dbl = avrtest_ldexp_d64 (avrtest_u64tod64 (mant), expo - 63);
     return dbl;
 }
@@ -183,7 +185,7 @@ UU static void show_d10 (const peek_t *p, uint8_t reg, uint8_t r_expo, char id)
     for (int8_t i = 6; i >= 0; --i)
         printf ("%02x,", p->r[reg + i]);
     int16_t expo = *(const int16_t*) & p->r[r_expo];
-    printf (" %04x=1023%+d\n", expo, expo - 1023);
+    printf (" %04x=%+d\n", expo, expo);
 }
 
 void c_peeka (const peek_t *p)
