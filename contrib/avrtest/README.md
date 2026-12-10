@@ -35,9 +35,9 @@ won't work with AVRtest.
 
 ## example-wrap
 
-Provide functions that can called from anywhere in the assembly code.
+Provide functions that can be called from anywhere in the assembly code.
 The workers are imlemented in C and display formats like IEEE double
-or the internal extended float format.
+or the internal extended double format.
 
 For a start, `cd example-wrap` and run
 ```

@@ -18,21 +18,21 @@
     is NOT FOLLOWED BY A RET when linker relaxation is on.  */
 
 
-;;; App is linked with --wrap=__fp64_muldf3_pse, so the linker will
+;;; App is linked with --wrap=__fp64_add_pse, so the linker will
 ;;; resolve symbol S to __wrap_S.  We use this to inject
-;;; some logging / printing around __fp64_muldf3_pse.
+;;; some logging / printing around __fp64_add_pse.
 
-ENTRY __wrap___fp64_muldf3_pse
+ENTRY __wrap___fp64_add_pse
     ;; Show GPRS, SP, SREG
     LOG_REGS                    ; doesn't change CPU state
 
-    ;; Print AX with cookie #2 and BX without a cookie.
-    XCALL peekax $ mov 2,2      ; doesn't change CPU state
+    ;; Print AX with cookie #1 and BX without a cookie.
+    XCALL peekax $ mov 1,1      ; doesn't change CPU state
     XCALL peekbx                ; doesn't change CPU state
 
-    ;; App is linked with --wrap=__fp64_muldf3_pse, so the following
-    ;; call invokes the real thing.
-    XCALL __real___fp64_muldf3_pse
+    ;; App is linked with --wrap=__fp64_add_pse, so the following
+    ;; call invokes the real thing in fp64lib.
+    XCALL __real___fp64_add_pse
 
     ;; Print AX without cookie indicates result.
     XCALL peekax                ; doesn't change CPU state
