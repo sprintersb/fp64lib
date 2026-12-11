@@ -62,27 +62,7 @@ UU NI static void atest1_rel (L x, float rel_max)
     L z1 = LFUN(FUN) (x);
     L z2 = AFUN(FUN) (x);
 
-    if (same (z1, z2))
-        return;
-
-    L delta = avrtest_sub_d64 (z1, z2);
-
-    if (avrtest_cmp_d64 (delta, 0) == 0)
-        return;
-
-    L rel = avrtest_div_d64 (delta, z2);
-    rel = avrtest_fabs_d64 (rel);
-
-    if (avrtest_cmp_d64 (rel, avrtest_ftod64 (rel_max)) > 0)
-    {
-        printf ("\n%s (%+.16De) REL error %.3De exceeds %.3e\n",
-                S_FUN, x, rel, rel_max);
-        printf ("result: %+.16De = %+.13Da\n", z1, z1);
-        printf ("expect: %+.16De = %+.13Da\n", z2, z2);
-
-        if (!dont_exit)
-            exit (2);
-    }
+    atest1_rel_name (x, z1, z2, rel_max, S_FUN);
 }
 
 
