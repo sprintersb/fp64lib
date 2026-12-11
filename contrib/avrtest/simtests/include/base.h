@@ -67,6 +67,11 @@ UU NI static bool same (L x, L y)
     bool nan2 = fp64_isNaN (y);
     if (nan1 + nan2 != 0)
         return nan1 + nan2 == 2;
+
+    // Care for +/-0
+    if (fp64_compare (x, 0) == 0 || fp64_compare (y, 0))
+        return x == y;
+
     return fp64_compare (x, y) == 0;
 }
 
