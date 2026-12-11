@@ -12,6 +12,10 @@ NI void test2 (L x)
 
 int main (void)
 {
+    // expm1 requires MPFR >= 2.1
+    if (avrtest_can_mpfr () < 2010)
+        return AVRTEST_EXIT_NO_MPFR;
+
     // atest1: compare fp64_FUN(x) against avrtest_FUN_d64(x)
     test2 (L_nan);
     test2 (L_pinf);
