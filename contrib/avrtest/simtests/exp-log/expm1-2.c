@@ -7,6 +7,10 @@
 
 int main (void)
 {
+    // expm1 requires MPFR >= 2.1
+    if (avrtest_can_mpfr () < 2010)
+        return AVRTEST_EXIT_NO_MPFR;
+
     L x0 = avrtest_ftod64 (-10.0f);
     L x1 = avrtest_ftod64 (+10.0f);
     float max_rel_err = 5e-16;
