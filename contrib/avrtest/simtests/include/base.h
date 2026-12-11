@@ -77,4 +77,30 @@ UU NI static uint64_t rand_u64 (void)
     return lo | ((uint64_t) hi << 32);
 }
 
+UU NI static void atest1_rel_name (L x, L z1, L z2, float rel_max,
+                                   const char *name)
+{
+    if (same (z1, z2))
+        return;
+
+    L delta = avrtest_sub_d64 (z1, z2);
+
+    if (avrtest_cmp_d64 (delta, 0) == 0)
+        return;
+
+    L rel = avrtest_div_d64 (delta, z2);
+    rel = avrtest_fabs_d64 (rel);
+
+    if (avrtest_cmp_d64 (rel, avrtest_ftod64 (rel_max)) > 0)
+    {
+        printf ("\n%s (%+.16De) REL error %.3De exceeds %.3e\n",
+                name, x, rel, rel_max);
+        printf ("result: %+.16De = %+.13Da\n", z1, z1);
+        printf ("expect: %+.16De = %+.13Da\n", z2, z2);
+
+        if (! dont_exit)
+            exit (55);
+    }
+}
+
 #endif // BASE_H
