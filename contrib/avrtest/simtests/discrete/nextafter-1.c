@@ -15,6 +15,7 @@ int main (void)
     test4 (L_nan, L_p1);
     test4 (L_pinf,L_p1);
     test4 (L_pinf, L_pinf);
+    test4 (L_p0, L_p0);
     test4 (L_p0, L_p1);
     test4 (L_p1, L_p1);
     test4 (0x1, L_p1);
