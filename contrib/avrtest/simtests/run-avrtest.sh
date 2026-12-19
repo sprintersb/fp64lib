@@ -209,7 +209,7 @@ Extract_Directives ()
 {
     at_cflags=
     if at_cflags=$(grep '.* at:cflags { .* }.*' $1); then
-	at_cflags=$(sed 's/.* at:cflags { \(.*\) }.*/\1/' <<< "$at_flags")
+	at_cflags=$(sed 's/.* at:cflags { \(.*\) }.*/\1/' <<< "$at_cflags")
     fi
 }
 
