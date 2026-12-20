@@ -1,4 +1,4 @@
-/* at:cflags { -xassembler-with-cpp base/test-popC.asm -xnone } */
+/* at:cflags { base/test-popC.sx } */
 
 void test_popC (void);
 

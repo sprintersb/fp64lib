@@ -234,7 +234,7 @@ test_one_file ()
 
     case `basename $test_file` in
 
-	*.c | *.cpp | *.cc | *.S | *.sx)
+	*.c | *.cpp | *.cc | *.S)
 	    n_files=$(($n_files + 1))
 
 	    rootname=$(basename $test_file | sed -e 's:\..*::g')

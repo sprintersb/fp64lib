@@ -1,4 +1,4 @@
-/* at:cflags { -xassembler-with-cpp base/test-pushB.asm -xnone } */
+/* at:cflags { base/test-pushB.sx } */
 
 void test_pushB (void);
 
