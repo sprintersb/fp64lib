@@ -12,7 +12,7 @@ ENTRY test_pushC
 
     .store_regs
 
-	XCALL __fp64_pushCB         ; does pushBC actually
+	XCALL __fp64_pushBC
 
     pop rC0
     pop rC1

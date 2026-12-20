@@ -41,7 +41,7 @@ ENTRY test_popC
 	X_movw	rC0, rB0
 
     seh
-	XCALL __fp64_popBC          ; does popCB actually
+	XCALL __fp64_popCB
 
     .get_SP XL
 
